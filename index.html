@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Riwayat Hidup</title>
+    <!--Fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- AlpineJS -->
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+
+    <!-- App -->
+    <script src="src/app.js" async></script>
+  </head>
+  <body>
+    <nav class="navbar" x-data>
+      <a href="#" class="navbar-logo">Daftar<span>Riwayat</span>Hidup.</a>
+
+      <div class="navbar-nav">
+        <a href="#home">Home</a>
+        <a href="#about">Tentang Saya</a>
+        <a href="#menu">Keahlian Saya</a>
+        <a href="#products">Keunggulan Saya</a>
+        <a href="#contact">Kontak</a>
+      </div>
+
+      <div class="navbar-extra">
+        <!-- <a href="#" id="search-button"><i data-feather="search"></i></a>
+        <a href="#" id="shopping-cart-button"
+          ><i data-feather="shopping-cart"></i>
+          <span
+            class="quantity-badge"
+            x-show="$store.cart.quantity"
+            x-text="$store.cart.quantity"
+          ></span
+        ></a> -->
+        <a href="#" id="hamburger-menu"><i data-feather="menu"></i></a>
+      </div>
+
+      <!-- Search Form -->
+      <div class="search-form">
+        <input type="search" id="search-box" placeholder="search here" />
+        <label for="search-box"><i data-feather="search"></i></label>
+      </div>
+
+      <!-- Shopping Cart -->
+      <div class="shopping-cart">
+        <template x-for="(item, index) in $store.cart.items" x-keys="index">
+          <div class="cart-item">
+            <img :src="`img/products/${item.img}`" :alt="item.name" />
+            <div class="item-detail">
+              <h3 x-text="item.name"></h3>
+              <div class="item-price">
+                <span x-text="rupiah(item.price)"></span> &times;
+                <button id="remove" @click="$store.cart.remove(item.id)">
+                  &minus;
+                </button>
+                <span x-text="item.quantity"></span>
+                <button id="add" @click="$store.cart.add(item)">&plus;</button>
+                &equals;
+                <span x-text="rupiah(item.total)"></span>
+              </div>
+            </div>
+          </div>
+        </template>
+        <h4 x-show="!$store.cart.items.length" style="margin-top: 1rem">
+          Cart is empty
+        </h4>
+        <h4 x-show="$store.cart.items.length">
+          Total : <span x-text="rupiah($store.cart.total)"></span>
+        </h4>
+        <div class="form-container" x-show="$store.cart.items.length">
+          <form action="" id="checkoutForm">
+            <input type="hidden" name="items" x-model="JSON.stringify($store.cart.items)">
+            <input type="hidden" name="total" x-model="$store.cart.total">
+
+            <h5>Customer Detail</h5>
+
+            <label for="name">
+              <span>Name</span>
+              <input type="text" name="name" id="name" />
+            </label>
+
+            <label for="email">
+              <span>Email</span>
+              <input type="email" name="email" id="email" />
+            </label>
+
+            <label for="phone">
+              <span>Phone</span>
+              <input type="number" name="phone" id="phone" autocomplete="off" />
+            </label>
+
+            <button
+              class="checkout-button disabled"
+              type="submit"
+              id="checkout-button"
+              value="checkout"
+            >
+              Checkout
+            </button>
+          </form>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section start-->
+    <section class="hero" id="home">
+      <!-- <div class="mask-container"> -->
+      <main class="content">
+        <h1>Data <span>Entry</span></h1>
+        <p>
+          Data entry adalah pekerjaan memasukkan, menyalin, dan memperbarui informasi ke dalam sistem atau database perusahaan
+        </p>
+
+        <!-- <a href="#" class="cta">Beli Sekarang</a> -->
+      </main>
+      <!-- </div> -->
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+      <h2><span>Tentang</span> Saya</h2>
+      <div class="row">
+        <div class="about-img">
+          <img src="img/tentang-kami.jpg" alt="Tentang Kami" />
+        </div>
+        <div class="content">
+          <h3>Kenapa memilih saya</h3>
+          <p>
+            Nama saya Jackson. Saya adalah seorang mahasiswa lulusan S1 Universitas Pelita Harapan jurusan Sistem Informasi. Saya mampu membuat website sederhana dengan menggunakan HTML, CSS, Javascript dan PHP. Saya sekarang sedang mencari pekerjaan, sambilan mencari freelance untuk mencari kebutuhan tambahan. Saya bersedia untuk bekerja dengan Anda, jika ada lowongan pekerjaan.
+          </p>
+          <p>Terima Kasih</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+      <h2><span>Keahlian</span> Saya</h2>
+      <p>
+        Keahlian saya adalah membuat Website Sederhana dan mampu mengetik dengan cepat, sehingga dapat membantu pekerjaan lebih efisien dan lebih cepat.
+      </p>
+
+      <div class="row">
+        <div class="menu-card">
+          <img src="img/menu/Portofolio 1.jpg" alt="portofolio 1" class="menu-card-img" />
+          <h3 class="menu-card-title">Portofolio 1</h3>
+        </div>
+        <div class="menu-card">
+          <img src="img/menu/Portofolio 2.jpg" alt="portofolio 2" class="menu-card-img" />
+          <h3 class="menu-card-title">Portofolio 2</h3>
+        </div>
+        <div class="menu-card">
+          <img src="img/menu/Portofolio 3.jpg" alt="portofolio 3" class="menu-card-img" />
+          <h3 class="menu-card-title">Portofolio 3</h3>
+        </div>
+        <div class="menu-card">
+          <img src="img/menu/Portofolio 4.jpg" alt="portofolio 4" class="menu-card-img" />
+          <h3 class="menu-card-title">Portofolio 4</h3>
+        </div>
+        <div class="menu-card">
+          <img src="img/menu/Portofolio 5.jpg" alt="portofolio 5" class="menu-card-img" />
+          <h3 class="menu-card-title">Portofolio 5</h3>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- Product Section -->
+    <section class="products" id="products" x-data="products">
+      <h2><span>Keunggulan</span> Saya</h2>
+      <div class="row">
+        <div class="about-img">
+          <img src="img/menu/unggul.jpg" alt="Tentang Kami" />
+        </div>
+        <div class="content">
+          <ol>
+            <li>Mampu menjaga akurasi dan meminimalisasi kesalahan dalam pekerjaan</li>
+            <p>Seperti teliti dalam mengerjakan pekerjaan yang berhubungan dengan Angka atau Laporan yang butuh ketelitian tinggi</p>
+
+            <br>
+
+            <li>Mampu berpikir kritis dan logis dalam mencari jalan keluar dari suatu kendala</li>
+            <p>Seperti berpikir membuat coding yang error, saya mampu menemukan kesalahan codingan tersebut</p>
+            <br>
+            <li>Mampu bekerja dalam situasi penuh tekanan</li>
+            <p>Seperti bekerja dengan deadline yang singkat</p>
+          </ol>
+        </div>
+      </div>
+
+      <!-- <div class="row">
+        <template x-for="(item, index) in items" x-key="index">
+          <div class="product-card">
+            <div class="product-icons">
+              <!-- <a href="#" @click.prevent="$store.cart.add(item)">
+                <svg
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <use href="img/feather-sprite.svg#shopping-cart" />
+                </svg>
+              </a> -->
+              <a href="#" class="item-detail-button"
+                ><svg
+                  width="24"
+                  height="24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <use href="img/feather-sprite.svg#eye" /></svg></a>
+            </div>
+            <div class="product-image">
+              <img :src="`img/products/${item.img}`" :alt="item.name" />
+            </div>
+            <div class="product-content">
+              <h3 x-text="item.name"></h3>
+              <div class="product-stars">
+                <svg
+                  width="24"
+                  height="24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <use href="img/feather-sprite.svg#star" />
+                </svg>
+                <svg
+                  width="24"
+                  height="24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <use href="img/feather-sprite.svg#star" />
+                </svg>
+                <svg
+                  width="24"
+                  height="24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <use href="img/feather-sprite.svg#star" />
+                </svg>
+                <svg
+                  width="24"
+                  height="24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <use href="img/feather-sprite.svg#star" />
+                </svg>
+                <svg
+                  width="24"
+                  height="24"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <use href="img/feather-sprite.svg#star" />
+                </svg>
+              </div>
+              <div class="product-price">
+                <span x-text="rupiah(item.price)"></span>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+      <h2><span>Kontak</span> Saya</h2>
+
+      <div class="row">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3981.997656334614!2d98.66282137478521!3d3.5880116963861406!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x303131d6d577ae9f%3A0x7a08a50401c1ab12!2sJl.%20Ibus%20Raya%20No.66%2C%20Petisah%20Tengah%2C%20Kec.%20Medan%20Petisah%2C%20Kota%20Medan%2C%20Sumatera%20Utara%2020111!5e0!3m2!1sid!2sid!4v1727922521409!5m2!1sid!2sid"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="map"
+        ></iframe>
+        <form action="">
+          <div class="input-group">
+            <i data-feather="user"></i>
+            <p style="font-size: 18pt;">Jackson</p>
+          </div>
+          <div class="input-group">
+            <i data-feather="mail"></i>
+            <p style="font-size: 18pt;">jacksonchai016@gmail.com</p>
+          </div>
+          <div class="input-group">
+            <i data-feather="phone"></i>
+            <p style="font-size: 18pt;">+62 888-7709-471</p>
+          </div>
+          <!-- <button type="submit" class="btn">kirim pesan</button> -->
+        </form>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="socials">
+        <a href="https://www.instagram.com/jackson_jackson1503/"><i data-feather="instagram"></i></a>
+        <a href="https://wa.me"><i data-feather="phone"></i></a>
+        <a href="https://www.linkedin.com/in/jackson-jackson-873b53410/"><i data-feather="link"></i></a>
+      </div>
+
+      <div class="links">
+        <a href="#home">Home</a>
+        <a href="#about">Tentang Saya</a>
+        <a href="#menu">Keahlian Saya</a>
+        <a href="#products">Keunggulan Saya</a>
+        <a href="#contact">Kontak</a>
+      </div>
+
+      <div class="credit">
+        <p>Created by <a href="">jackson</a>. | &copy; 2023.</p>
+      </div>
+    </footer>
+
+    <!-- Modal Box Item Detail -->
+    <div class="modal" id="item-detail-modal">
+      <div class="modal-container">
+        <a href="#" class="close-icon"><i data-feather="x"></i></a>
+        <div class="modal-content">
+          <img src="img/products/1.jpg" alt="Product 1" />
+          <div class="product-content">
+            <h3>Product 1</h3>
+            <p>
+              Lorem ipsum dolor sit amet consectetur, adipisicing elit.
+              Accusamus, sapiente? Earum dignissimos inventore hic, molestiae,
+              itaque enim quasi error iusto ipsa nulla odio nemo quo.
+            </p>
+
+            <div class="product-stars">
+              <i data-feather="star" class="star-full"></i>
+              <i data-feather="star" class="star-full"></i>
+              <i data-feather="star" class="star-full"></i>
+              <i data-feather="star" class="star-full"></i>
+              <i data-feather="star"></i>
+            </div>
+            <div class="product-price">IDR 30K <span>IDR 55K</span></div>
+            <!-- <a href="#"
+              ><i data-feather="shopping-cart"></i> <span>add to Cart</span></a
+            > -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+    feather.replace();
+  </script>
+  <script src="js/script.js"></script>
+</html>
